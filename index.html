@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>טל | יועץ והטמעת AI לעסקים</title>
-  <meta name="claude:search" content="דף נחיתה בעברית של טל, פרילנסר ליישום בינה מלאכותית לעסקים. מציג ניסיון של 10 שנים, השכלה בהנדסת תעשייה וניהול, רשימת שירותים ודרכי יצירת קשר. עיצוב גלוסי עם שכבות זכוכית שקופות ותמונת גיבור ריאליסטית.">
+  <meta name="claude:search" content="דף נחיתה בעברית של טל, פרילנסר ליישום בינה מלאכותית לעסקים. מציג ניסיון של 10 שנים, השכלה בהנדסת תעשייה וניהול, רשימת שירותים, צ'אט עזרה קצר ודרכי יצירת קשר. עיצוב גלוסי עם שכבות זכוכית שקופות ותמונת גיבור ריאליסטית.">
   <style>
     :root {
       --text: #1a1f36;
@@ -144,29 +144,142 @@
       font-weight: 700;
     }
     .skip-link:focus { top: 16px; }
-    a:focus-visible, button:focus-visible {
+    a:focus-visible, button:focus-visible, input:focus-visible {
       outline: 3px solid #1d4ed8;
       outline-offset: 3px;
     }
     main, #main { display: block; }
 
-    /* Assistant */
-    .assistant { text-align: center; }
-    .assistant .glass { max-width: 800px; margin: 0 auto; padding: 36px; }
-    .assistant p { color: var(--muted); margin-bottom: 18px; }
-    .qa-buttons { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 22px; }
-    .qa-btn {
+    .a11y-fab {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(91, 124, 250, 0.5);
+      text-decoration: none;
+      z-index: 50;
+    }
+    .a11y-fab svg { width: 28px; height: 28px; }
+
+    /* Chat launcher and side panel */
+    .chat-fab {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 50;
       font: inherit;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, rgba(91, 124, 250, 0.95), rgba(168, 85, 247, 0.9));
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 999px;
+      padding: 14px 22px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(91, 124, 250, 0.5);
+    }
+    .chat-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(380px, 100vw);
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      border-radius: 0;
+      border-top: none;
+      border-bottom: none;
+      border-left: none;
+      transform: translateX(105%);
+      transition: transform 0.25s ease;
+    }
+    .chat-panel.open { transform: translateX(0); }
+    .chat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .chat-head h2 { font-size: 1.2rem; margin: 0; }
+    .chat-close {
+      font: inherit;
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border);
+      border-radius: 999px;
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+    .chat-log {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .msg {
+      max-width: 85%;
+      padding: 10px 14px;
+      border-radius: 16px;
+      line-height: 1.5;
+      font-size: 0.98rem;
+    }
+    .msg.bot { align-self: flex-start; background: var(--glass-strong); border: 1px solid var(--glass-border); }
+    .msg.user { align-self: flex-end; background: var(--accent); color: #fff; }
+    .chat-quick {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0 20px 12px;
+    }
+    .chat-quick button {
+      font: inherit;
+      font-size: 0.88rem;
       font-weight: 600;
       color: var(--text);
       background: var(--glass-strong);
       border: 1px solid var(--glass-border);
       border-radius: 999px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    .chat-form {
+      display: flex;
+      gap: 8px;
+      padding: 14px 20px 20px;
+      border-top: 1px solid var(--glass-border);
+    }
+    .chat-form label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .chat-form input {
+      flex: 1;
+      font: inherit;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--text);
+    }
+    .chat-form button {
+      font: inherit;
+      font-weight: 700;
+      color: #fff;
+      background: var(--accent);
+      border: none;
+      border-radius: 999px;
       padding: 10px 18px;
       cursor: pointer;
     }
-    .qa-btn:hover { background: #fff; }
-    .qa-answer { min-height: 3em; color: var(--text) !important; font-weight: 600; }
 
     @media (prefers-reduced-motion: reduce) {
       * { transition: none !important; animation: none !important; }
@@ -236,37 +349,6 @@
     </div>
   </section>
 
-  <section class="assistant" id="ask" aria-labelledby="ask-title">
-    <h2 id="ask-title">שאל את העוזר</h2>
-    <div class="glass">
-      <p>בחרו שאלה כדי לקבל תשובה קצרה על העבודה שלי:</p>
-      <div class="qa-buttons" role="group" aria-label="שאלות נפוצות">
-        <button type="button" class="qa-btn" data-answer="q1">איך נראה תהליך עבודה?</button>
-        <button type="button" class="qa-btn" data-answer="q2">באילו כלים אתה עובד?</button>
-        <button type="button" class="qa-btn" data-answer="q3">כמה זמן לוקח להטמיע פתרון?</button>
-        <button type="button" class="qa-btn" data-answer="q4">האם אתה עובד עם עסקים קטנים?</button>
-      </div>
-      <p id="qa-answer" class="qa-answer" aria-live="polite"></p>
-    </div>
-  </section>
-
-  <script>
-    (function () {
-      var answers = {
-        q1: "התהליך מתחיל בשיחת היכרות קצרה, ואחריה מיפוי של התהליכים בעסק. לאחר מכן מוצע פיילוט קטן, ורק אחריו הטמעה מלאה.",
-        q2: "אני עובד עם כלי AI מקובלים בשוק, ובוחר את הכלי המתאים לכל עסק לפי הצורך, התקציב והמערכות הקיימות.",
-        q3: "תלוי בהיקף. פיילוט קטן יכול לקחת כמה שבועות, והטמעה רחבה יותר יכולה להימשך כמה חודשים.",
-        q4: "בהחלט. אני מתאים את הפתרונות לעסקים קטנים ובינוניים, עם דגש על תוצאות מעשיות ועלות סבירה."
-      };
-      var out = document.getElementById("qa-answer");
-      document.querySelectorAll(".qa-btn").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          out.textContent = answers[btn.getAttribute("data-answer")];
-        });
-      });
-    })();
-  </script>
-
   <div class="contact" id="contact">
     <div class="glass">
       <h2>בואו נדבר</h2>
@@ -275,9 +357,124 @@
     </div>
   </div>
 
+  <button type="button" class="chat-fab" id="chat-open" aria-controls="chat" aria-expanded="false">שאל את העוזר</button>
+
+  <aside class="chat-panel glass" id="chat" role="dialog" aria-modal="false" aria-labelledby="chat-title" aria-hidden="true">
+    <div class="chat-head">
+      <h2 id="chat-title">שאל את העוזר</h2>
+      <button type="button" class="chat-close" id="chat-close" aria-label="סגירת הצ'אט">&times;</button>
+    </div>
+
+    <div class="chat-log" id="chat-log" role="log" aria-live="polite">
+      <div class="msg bot">שלום! אני עוזר אוטומטי שעונה על שאלות בסיסיות על העבודה שלי. בחרו שאלה מהרשימה או כתבו שאלה.</div>
+    </div>
+
+    <div class="chat-quick" id="chat-quick">
+      <button type="button" data-q="תהליך">איך נראה תהליך עבודה?</button>
+      <button type="button" data-q="כלים">באילו כלים אתה עובד?</button>
+      <button type="button" data-q="זמן">כמה זמן לוקח להטמיע פתרון?</button>
+      <button type="button" data-q="עסק קטן">האם אתה עובד עם עסקים קטנים?</button>
+    </div>
+
+    <form class="chat-form" id="chat-form" autocomplete="off">
+      <label for="chat-input">כתבו שאלה</label>
+      <input type="text" id="chat-input" placeholder="כתבו שאלה..." maxlength="200">
+      <button type="submit">שליחה</button>
+    </form>
+  </aside>
+
+  <a class="a11y-fab" href="accessibility.html" aria-label="הצהרת נגישות">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <circle cx="12" cy="4.5" r="2"/>
+      <path d="M5 8h14M12 8v5m0 0-3.5 7M12 13l3.5 7"/>
+    </svg>
+  </a>
+
   <footer>
     &copy; 2026 טל. כל הזכויות שמורות. &nbsp;|&nbsp; <a href="accessibility.html">הצהרת נגישות</a>
   </footer>
+
+  <script>
+    (function () {
+      var panel = document.getElementById("chat");
+      var openBtn = document.getElementById("chat-open");
+      var closeBtn = document.getElementById("chat-close");
+      var log = document.getElementById("chat-log");
+      var form = document.getElementById("chat-form");
+      var input = document.getElementById("chat-input");
+      var quick = document.getElementById("chat-quick");
+
+      // Rule-based answers. This is not a live AI model.
+      var rules = [
+        { keys: ["תהליך", "איך עובדים", "שלבים"], answer: "התהליך מתחיל בשיחת היכרות קצרה, ואחריה מיפוי של התהליכים בעסק. לאחר מכן מוצע פיילוט קטן, ורק אחריו הטמעה מלאה." },
+        { keys: ["כלי", "כלים", "תוכנה", "תוכנות"], answer: "אני עובד עם כלי AI מקובלים בשוק, ובוחר את הכלי המתאים לכל עסק לפי הצורך, התקציב והמערכות הקיימות." },
+        { keys: ["זמן", "כמה זמן", "מתי"], answer: "תלוי בהיקף. פיילוט קטן יכול לקחת כמה שבועות, והטמעה רחבה יותר יכולה להימשך כמה חודשים." },
+        { keys: ["עסק קטן", "קטנים", "עצמאי", "עסקים קטנים"], answer: "בהחלט. אני מתאים את הפתרונות לעסקים קטנים ובינוניים, עם דגש על תוצאות מעשיות ועלות סבירה." },
+        { keys: ["מחיר", "עלות", "כמה עולה", "תשלום"], answer: "המחיר תלוי בהיקף ובסוג העבודה. השיחה הראשונית היא ללא התחייבות, ואחריה אשלח הצעה מסודרת." },
+        { keys: ["צור קשר", "ליצור קשר", "טלפון", "מייל", "פגישה"], answer: "אפשר לכתוב לי דרך כפתור 'שלחו מייל' בתחתית העמוד. הפנייה הראשונה ללא התחייבות." }
+      ];
+      var fallback = "לא בטוח שהבנתי. אפשר לנסח אחרת, או לשלוח מייל דרך כפתור 'שלחו מייל' בתחתית העמוד.";
+
+      function addMessage(text, who) {
+        var div = document.createElement("div");
+        div.className = "msg " + who;
+        div.textContent = text;
+        log.appendChild(div);
+        log.scrollTop = log.scrollHeight;
+      }
+
+      function answerFor(question) {
+        var q = question.toLowerCase();
+        for (var i = 0; i < rules.length; i++) {
+          for (var j = 0; j < rules[i].keys.length; j++) {
+            if (q.indexOf(rules[i].keys[j]) !== -1) return rules[i].answer;
+          }
+        }
+        return fallback;
+      }
+
+      function ask(question) {
+        addMessage(question, "user");
+        setTimeout(function () { addMessage(answerFor(question), "bot"); }, 300);
+      }
+
+      function openPanel() {
+        panel.classList.add("open");
+        panel.setAttribute("aria-hidden", "false");
+        openBtn.setAttribute("aria-expanded", "true");
+        input.focus();
+      }
+
+      function closePanel() {
+        panel.classList.remove("open");
+        panel.setAttribute("aria-hidden", "true");
+        openBtn.setAttribute("aria-expanded", "false");
+        openBtn.focus();
+      }
+
+      openBtn.addEventListener("click", openPanel);
+      closeBtn.addEventListener("click", closePanel);
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && panel.classList.contains("open")) closePanel();
+      });
+
+      quick.addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-q]");
+        if (!btn) return;
+        var q = btn.textContent;
+        ask(q);
+      });
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var text = input.value.trim();
+        if (!text) return;
+        ask(text);
+        input.value = "";
+      });
+    })();
+  </script>
 
 </body>
 </html>
