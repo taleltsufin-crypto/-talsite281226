@@ -4,169 +4,149 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>טל | יועץ והטמעת AI לעסקים</title>
-  <meta name="claude:search" content="דף נחיתה בעברית של טל, פרילנסר ליישום בינה מלאכותית לעסקים. מציג ניסיון של 10 שנים, השכלה בהנדסת תעשייה וניהול, רשימת שירותים ודרכי יצירת קשר. עיצוב ניאו-ברוטליסטי עם מסגרות עבות, צבעים בוהקים וצללים מוצקים.">
+  <meta name="claude:search" content="דף נחיתה בעברית של טל, פרילנסר ליישום בינה מלאכותית לעסקים. מציג ניסיון של 10 שנים, השכלה בהנדסת תעשייה וניהול, רשימת שירותים ודרכי יצירת קשר. עיצוב גלוסי עם שכבות זכוכית שקופות ותמונת גיבור ריאליסטית.">
   <style>
     :root {
-      --ink: #000;
-      --paper: #fff7e0;
-      --yellow: #ffe14d;
-      --pink: #ff6fb5;
-      --cyan: #5ee6ff;
-      --lime: #b8ff5c;
-      --border: 4px solid var(--ink);
-      --shadow: 8px 8px 0 var(--ink);
-      --shadow-sm: 4px 4px 0 var(--ink);
+      --text: #1a1f36;
+      --muted: #4a5268;
+      --accent: #5b7cfa;
+      --glass: rgba(255, 255, 255, 0.28);
+      --glass-strong: rgba(255, 255, 255, 0.5);
+      --glass-border: rgba(255, 255, 255, 0.6);
+      --shadow: 0 8px 32px rgba(31, 38, 70, 0.18);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: "Segoe UI", Arial, "Heebo", sans-serif;
-      background: var(--paper);
-      color: var(--ink);
+      color: var(--text);
       line-height: 1.6;
-      font-weight: 500;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 20%, #c7d2fe 0%, transparent 40%),
+        radial-gradient(circle at 85% 30%, #fbcfe8 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, #a5f3fc 0%, transparent 45%),
+        linear-gradient(160deg, #e0e7ff, #f5f3ff 60%, #ecfeff);
+      background-attachment: fixed;
     }
-    h1, h2, h3 { font-weight: 900; line-height: 1.15; }
+    h1, h2, h3 { font-weight: 700; line-height: 1.2; }
 
-    header {
-      background: var(--yellow);
-      border-bottom: var(--border);
-      padding: 80px 20px 70px;
-      text-align: center;
-    }
-    header h1 {
-      display: inline-block;
-      font-size: clamp(2rem, 6vw, 3.4rem);
-      background: #fff;
-      border: var(--border);
+    /* Glass primitive */
+    .glass {
+      background: var(--glass);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
       box-shadow: var(--shadow);
-      padding: 16px 24px;
-      margin-bottom: 28px;
-      transform: rotate(-1deg);
     }
-    header p.sub {
-      font-size: 1.25rem;
-      max-width: 660px;
-      margin: 0 auto 36px;
-      font-weight: 700;
+
+    /* Hero with realistic photo. Put photo.jpg next to index.html. */
+    header {
+      position: relative;
+      min-height: 75vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 20px;
+      text-align: center;
+      color: #fff;
+      background:
+        linear-gradient(180deg, rgba(15, 23, 42, 0.35), rgba(15, 23, 42, 0.7)),
+        url("photo.jpg") center / cover no-repeat,
+        linear-gradient(135deg, #312e81, #0e7490);
+      overflow: hidden;
     }
+    .hero-card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 28px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+      padding: 56px 40px;
+      max-width: 720px;
+    }
+    header h1 { font-size: clamp(2rem, 5.5vw, 3.2rem); margin-bottom: 18px; }
+    header p.sub { font-size: 1.2rem; opacity: 0.95; max-width: 600px; margin: 0 auto 34px; }
 
     .btn {
       display: inline-block;
-      background: var(--pink);
-      color: var(--ink);
-      border: var(--border);
-      box-shadow: var(--shadow-sm);
-      padding: 14px 32px;
+      padding: 14px 34px;
+      border-radius: 999px;
       text-decoration: none;
-      font-weight: 900;
-      font-size: 1.1rem;
-      transition: transform 0.08s, box-shadow 0.08s;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, rgba(91, 124, 250, 0.9), rgba(168, 85, 247, 0.85));
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 6px 20px rgba(91, 124, 250, 0.45);
+      transition: transform 0.15s, box-shadow 0.15s;
     }
-    .btn:hover { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
-    .btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(91, 124, 250, 0.55); }
 
-    section { max-width: 1000px; margin: 0 auto; padding: 70px 20px; }
-    section h2 {
-      display: inline-block;
-      font-size: 2rem;
-      background: var(--cyan);
-      border: var(--border);
-      box-shadow: var(--shadow-sm);
-      padding: 8px 20px;
-      margin-bottom: 36px;
-    }
-    .section-head { text-align: center; }
+    section { max-width: 1040px; margin: 0 auto; padding: 72px 20px; }
+    section h2 { font-size: 2rem; text-align: center; margin-bottom: 36px; }
 
     .about { text-align: center; }
-    .about p {
-      font-size: 1.1rem;
-      max-width: 740px;
-      margin: 0 auto 16px;
-      font-weight: 600;
-    }
-    .stats {
-      display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; margin-top: 40px;
-    }
+    .about .glass { padding: 40px; max-width: 800px; margin: 0 auto; }
+    .about p { font-size: 1.08rem; color: var(--muted); margin-bottom: 14px; }
+    .stats { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; margin-top: 30px; }
     .stat {
-      background: var(--lime);
-      border: var(--border);
-      box-shadow: var(--shadow);
-      padding: 22px 30px;
-      min-width: 180px;
+      background: var(--glass-strong);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 20px 28px;
+      min-width: 170px;
     }
-    .stat strong { display: block; font-size: 2rem; font-weight: 900; }
-    .stat span { font-weight: 700; font-size: 1rem; }
+    .stat strong { display: block; font-size: 1.9rem; color: var(--accent); }
+    .stat span { color: var(--muted); font-size: 0.95rem; }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; }
-    .card {
-      background: #fff;
-      border: var(--border);
-      box-shadow: var(--shadow);
-      padding: 26px;
-    }
-    .card:nth-child(3n+1) { background: var(--pink); }
-    .card:nth-child(3n+2) { background: var(--cyan); }
-    .card:nth-child(3n+3) { background: var(--lime); }
-    .card h3 { font-size: 1.3rem; margin-bottom: 10px; }
-    .card p { font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+    .card { padding: 28px; transition: transform 0.2s; }
+    .card:hover { transform: translateY(-4px); }
+    .card h3 { font-size: 1.2rem; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 0.98rem; }
 
-    .edu {
-      background: var(--yellow);
-      border: var(--border);
-      box-shadow: var(--shadow);
-      padding: 30px;
-      max-width: 720px;
+    .edu { padding: 34px; max-width: 720px; margin: 0 auto; text-align: center; }
+    .edu h3 { font-size: 1.4rem; margin-bottom: 6px; }
+    .edu p { color: var(--muted); }
+
+    .contact { padding: 72px 20px; }
+    .contact .glass {
+      max-width: 800px;
       margin: 0 auto;
+      padding: 56px 32px;
       text-align: center;
+      background: rgba(91, 124, 250, 0.28);
     }
-    .edu h3 { font-size: 1.5rem; margin-bottom: 8px; }
-    .edu p { font-weight: 700; font-size: 1.1rem; }
-
-    .contact {
-      background: var(--pink);
-      border-top: var(--border);
-      border-bottom: var(--border);
-      text-align: center;
-      padding: 80px 20px;
-    }
-    .contact h2 {
-      display: inline-block;
-      font-size: 2.2rem;
-      background: #fff;
-      border: var(--border);
-      box-shadow: var(--shadow-sm);
-      padding: 8px 20px;
-      margin-bottom: 20px;
-    }
-    .contact p {
-      max-width: 600px;
-      margin: 0 auto 36px;
-      font-size: 1.15rem;
-      font-weight: 700;
-    }
-    .contact .btn { background: var(--yellow); }
+    .contact h2 { margin-bottom: 14px; }
+    .contact p { font-size: 1.1rem; margin-bottom: 30px; color: var(--text); }
 
     footer {
       text-align: center;
-      font-weight: 700;
+      color: var(--muted);
+      font-size: 0.9rem;
       padding: 28px;
-      background: var(--ink);
-      color: #fff;
     }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>טל | יועץ והטמעת AI לעסקים</h1>
-    <p class="sub">עוזר לעסקים להבין איפה בינה מלאכותית באמת חוסכת זמן וכסף, ומטמיע פתרונות AI שעובדים בשטח, בלי מונחים מסובכים.</p>
-    <a class="btn" href="#contact">צרו קשר</a>
+    <div class="hero-card">
+      <h1>טל | יועץ והטמעת AI לעסקים</h1>
+      <p class="sub">עוזר לעסקים להבין איפה בינה מלאכותית באמת חוסכת זמן וכסף, ומטמיע פתרונות AI שעובדים בשטח, בלי מונחים מסובכים.</p>
+      <a class="btn" href="#contact">צרו קשר</a>
+    </div>
   </header>
 
   <section class="about">
     <h2>על טל</h2>
-    <p>יש לי 10 שנות ניסיון בעבודה עם תהליכים, נתונים וטכנולוגיה. היום אני עובד כפרילנסר ומלווה עסקים בהטמעת כלי AI בתהליכי העבודה היומיומיים שלהם.</p>
-    <p>הרקע שלי בהנדסת תעשייה וניהול מאפשר לי לראות את התמונה המלאה: לא רק את הטכנולוגיה, אלא גם את התהליך, האנשים והמדדים שחשובים לעסק.</p>
+    <div class="glass">
+      <p>יש לי 10 שנות ניסיון בעבודה עם תהליכים, נתונים וטכנולוגיה. היום אני עובד כפרילנסר ומלווה עסקים בהטמעת כלי AI בתהליכי העבודה היומיומיים שלהם.</p>
+      <p>הרקע שלי בהנדסת תעשייה וניהול מאפשר לי לראות את התמונה המלאה: לא רק את הטכנולוגיה, אלא גם את התהליך, האנשים והמדדים שחשובים לעסק.</p>
+    </div>
     <div class="stats">
       <div class="stat"><strong>10+</strong><span>שנות ניסיון</span></div>
       <div class="stat"><strong>B.Sc.</strong><span>הנדסת תעשייה וניהול, אריאל</span></div>
@@ -175,29 +155,29 @@
   </section>
 
   <section>
-    <div class="section-head"><h2>במה אני יכול לעזור</h2></div>
+    <h2>במה אני יכול לעזור</h2>
     <div class="grid">
-      <div class="card">
+      <div class="card glass">
         <h3>אפיון והערכת הזדמנויות</h3>
         <p>מיפוי תהליכים בעסק וזיהוי המקומות שבהם AI יכול להניב את התועלת הגדולה ביותר.</p>
       </div>
-      <div class="card">
+      <div class="card glass">
         <h3>הטמעת כלי AI</h3>
         <p>בחירת הכלים המתאימים, הגדרתם והטמעתם בצוות, כולל הדרכה ותיעוד.</p>
       </div>
-      <div class="card">
+      <div class="card glass">
         <h3>אוטומציה של תהליכים</h3>
         <p>חיבור בין מערכות ואוטומציה של משימות חוזרות כדי לחסוך זמן ולהפחית טעויות.</p>
       </div>
-      <div class="card">
+      <div class="card glass">
         <h3>ניתוח נתונים ודוחות</h3>
         <p>הפיכת נתונים גולמיים לתובנות ברורות ולדוחות שאפשר לקבל החלטות לפיהם.</p>
       </div>
-      <div class="card">
+      <div class="card glass">
         <h3>הדרכה לצוותים</h3>
         <p>הדרכות מעשיות שמלמדות את העובדים להשתמש ב-AI בצורה בטוחה ויעילה.</p>
       </div>
-      <div class="card">
+      <div class="card glass">
         <h3>ייעוץ אסטרטגי</h3>
         <p>ליווי הנהלה בגיבוש מדיניות AI, סדרי עדיפויות ותוכנית הטמעה לטווח ארוך.</p>
       </div>
@@ -205,17 +185,19 @@
   </section>
 
   <section>
-    <div class="section-head"><h2>השכלה</h2></div>
-    <div class="edu">
+    <h2>השכלה</h2>
+    <div class="edu glass">
       <h3>תואר ראשון בהנדסת תעשייה וניהול</h3>
       <p>אוניברסיטת אריאל</p>
     </div>
   </section>
 
   <div class="contact" id="contact">
-    <h2>בואו נדבר</h2>
-    <p>מוזמנים לספר לי על העסק שלכם ועל האתגר שאתם רוצים לפתור. השיחה הראשונית היא ללא התחייבות.</p>
-    <a class="btn" href="mailto:[כתובת-המייל-שלך]">שלחו מייל</a>
+    <div class="glass">
+      <h2>בואו נדבר</h2>
+      <p>מוזמנים לספר לי על העסק שלכם ועל האתגר שאתם רוצים לפתור. השיחה הראשונית היא ללא התחייבות.</p>
+      <a class="btn" href="mailto:[כתובת-המייל-שלך]">שלחו מייל</a>
+    </div>
   </div>
 
   <footer>
